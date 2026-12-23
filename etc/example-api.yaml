@@ -1,0 +1,7 @@
+Name: example-api
+Host: 127.0.0.1
+Port: 8888
+Log:
+  Mode: console
+  Encoding: json
+  Stat: false

@@ -1,0 +1,74 @@
+syntax = "v1"
+
+type (
+	UserReq {
+		Id int64 `path:"id"`
+	}
+	AddressResp {
+		Name string `json:"name"`
+		City string `json:"city"`
+	}
+	AddCartReq {
+		UserId int64  `json:"userId"`
+		Sku    string `json:"sku"`
+		Count  int    `json:"count"`
+	}
+	AddCartResp {
+		Count int `json:"count"`
+	}
+	OrderReq {
+		Id int64 `path:"id"`
+	}
+	FirstItemResp {
+		Sku string `json:"sku"`
+	}
+	CancelResp {
+		Status string `json:"status"`
+	}
+	RefundReq {
+		Id     int64 `path:"id"`
+		Amount int64 `json:"amount"`
+	}
+	RefundResp {
+		PerInstallment int64 `json:"perInstallment"`
+	}
+	SettingReq {
+		Key string `path:"key"`
+	}
+	SettingResp {
+		Value string `json:"value"`
+	}
+	ReportReq {
+		Day string `json:"day"`
+	}
+	ReportResp {
+		Status string `json:"status"`
+	}
+)
+
+@server (
+	prefix: /api
+)
+service example-api {
+	@handler GetAddress
+	get /users/:id/address (UserReq) returns (AddressResp)
+
+	@handler AddCart
+	post /cart (AddCartReq) returns (AddCartResp)
+
+	@handler GetFirstItem
+	get /orders/:id/first-item (OrderReq) returns (FirstItemResp)
+
+	@handler CancelOrder
+	post /orders/:id/cancel (OrderReq) returns (CancelResp)
+
+	@handler RefundOrder
+	post /orders/:id/refund (RefundReq) returns (RefundResp)
+
+	@handler GetSetting
+	get /settings/:key (SettingReq) returns (SettingResp)
+
+	@handler CreateReport
+	post /reports (ReportReq) returns (ReportResp)
+}
+
