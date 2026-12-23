@@ -36,6 +36,9 @@ func (l *AddCartLogic) AddCart(req *types.AddCartReq) (resp *types.AddCartResp, 
 		return nil, svc.ErrUserNotFound
 	}
 
+	if user.Cart == nil {
+		user.Cart = make(map[string]int)
+	}
 	user.Cart[req.Sku] += req.Count
 
 	return &types.AddCartResp{Count: user.Cart[req.Sku]}, nil
