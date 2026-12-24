@@ -31,6 +31,9 @@ func (l *GetAddressLogic) GetAddress(req *types.UserReq) (resp *types.AddressRes
 	if !ok {
 		return nil, svc.ErrUserNotFound
 	}
+	if user.Address == nil {
+		return nil, svc.ErrAddressNotFound
+	}
 
 	return &types.AddressResp{
 		Name: user.Name,
