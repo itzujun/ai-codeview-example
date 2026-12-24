@@ -9,6 +9,7 @@ var (
 	ErrUserNotFound    = errors.New("user not found")
 	ErrOrderNotFound   = errors.New("order not found")
 	ErrSettingNotFound = errors.New("setting not found")
+	ErrAddressNotFound = errors.New("address not found")
 )
 
 type Address struct {
